@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Sign Recognition | Enterprise Grade</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Phosphor Icons for premium aesthetic -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <!-- Background Ambient Effects -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="app-sidebar glass-panel">
+            <h2>About the App</h2>
+            <ul class="description-list">
+                <li><strong>Welcome</strong> to the AI Traffic Sign Recognition System! 🚦</li>
+                <li><strong>Upload Images:</strong> Drag, drop, or select an image of a traffic sign.</li>
+                <li><strong>Deep Learning:</strong> Uses a trained Convolutional Neural Network for accurate results.</li>
+                <li><strong>View & Analyze:</strong> Instantly preview your image and get AI predictions.</li>
+                <li><strong>Confidence Score:</strong> Get reliability metrics for every prediction made.</li>
+                <li>Get ready to see the model in action! 🌟</li>
+            </ul>
+            <div style="margin-top: 30px; text-align: center;">
+                <button id="sim-btn" class="btn btn-primary" style="width: 100%;">
+                    <i class="ph ph-play-circle"></i> Live Simulation Mode
+                </button>
+            </div>
+        </aside>
+
+        <div class="app-container">
+            <!-- Header Section -->
+        <header class="app-header">
+            <h1>Traffic Sign Recognition</h1>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace glass-panel">
+            
+            <!-- Upload State -->
+            <div id="upload-view" class="view-state active">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-content">
+                        <div class="icon-ring">
+                            <i class="ph ph-cloud-arrow-up main-icon"></i>
+                        </div>
+                        <h2>Upload Image for Analysis</h2>
+                        <p class="upload-desc">Drag and drop a clear image of a traffic sign, or <span class="browse-link" id="browse-btn">browse files</span></p>
+                        <div class="supported-formats">
+                            <span class="format-badge">JPEG</span>
+                            <span class="format-badge">PNG</span>
+                            <span class="format-badge">WEBP</span>
+                        </div>
+                        <input type="file" id="file-input" accept="image/jpeg, image/png, image/webp" hidden>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview & Processing State -->
+            <div id="processing-view" class="view-state hidden">
+                <div class="preview-container">
+                    <img id="image-preview" src="" alt="Traffic Sign Preview">
+                    <div class="scan-line"></div>
+                </div>
+                
+                <div class="action-bar">
+                    <button id="cancel-btn" class="btn btn-secondary">
+                        <i class="ph ph-x"></i> Cancel
+                    </button>
+                    <button id="analyze-btn" class="btn btn-primary">
+                        <i class="ph ph-cpu"></i> Run Analysis
+                    </button>
+                </div>
+                
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="loading-overlay hidden">
+                    <div class="spinner-container">
+                        <div class="spinner"></div>
+                    </div>
+                    <p class="loading-text">Running inference models...</p>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="loading-progress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results State -->
+            <div id="results-view" class="view-state hidden">
+                <div class="results-header">
+                    <div class="status-indicator success">
+                        <i class="ph-fill ph-check-circle"></i> Analysis Complete
+                    </div>
+                    <button id="new-analysis-btn" class="btn btn-sm btn-outline">
+                        <i class="ph ph-arrows-clockwise"></i> New Image
+                    </button>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Image Thumbnail -->
+                    <div class="result-thumbnail glass-panel-inner">
+                        <img id="result-image" src="" alt="Analyzed Sign">
+                    </div>
+
+                    <!-- Prediction Data -->
+                    <div class="prediction-data">
+                        <div class="data-card primary-card">
+                            <p class="data-label">Predicted Class</p>
+                            <h2 id="result-class" class="data-value">-</h2>
+                        </div>
+                        
+                        <div class="data-card">
+                            <div class="confidence-header">
+                                <p class="data-label">Confidence Score</p>
+                                <span id="result-confidence-text" class="confidence-pct">0.00%</span>
+                            </div>
+                            <div class="confidence-bar-container">
+                                <div id="result-confidence-bar" class="confidence-bar"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="data-card info-card" id="ai-guidance">
+                            <p class="data-label"><i class="ph-fill ph-info"></i> System Note</p>
+                            <p id="guidance-text" class="guidance-text">Model confidently identified the sign. Standard procedures apply.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="error-banner" class="error-banner hidden">
+                <i class="ph-fill ph-warning-circle"></i>
+                <span id="error-text">An error occurred during processing.</span>
+                <button id="close-error" class="close-btn"><i class="ph ph-x"></i></button>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-header">
+            <div class="status-pill" style="margin: 0 auto;">
+                <span class="dot pulse"></span> System Online
+            </div>
+        </footer>
+    </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
